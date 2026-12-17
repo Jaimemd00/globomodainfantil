@@ -447,11 +447,24 @@ const reUso = await llamar('/api/pedidos', {
 });
 comprobar('cupón: de un solo uso por cliente (reintento rechazado con aviso)', reUso.estado === 400 && /usado/i.test(reUso.cuerpo.error || ''), JSON.stringify(reUso.cuerpo));
 
-/* ------------------------- Código de Black Friday ------------------------ */
+/* --------------- Rebajas con nombre de campaña (Navidad) ---------------- */
+{
+  const r = await fetch(`${B}/tienda?rebaja=1`).then((x) => x.text());
+  const hoy = new Date();
+  const mmdd = `${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
+  const navidad = mmdd >= '12-02' || mmdd <= '01-06';
+  const titulo = (r.match(/<title>[^<]*/) || [''])[0];
+  comprobar(`seo: las rebajas se titulan ${navidad ? '"Ofertas de Navidad"' : '"Rebajas"'} según la fecha`,
+    navidad ? /Ofertas de Navidad/.test(titulo) : /Rebajas/.test(titulo), titulo);
+  comprobar('seo: ya no queda rastro de Black Friday en las rebajas', !/Black Friday/i.test(r), titulo);
+}
+
+/* --------------------- Código de Black Friday (caducado) ------------------ */
 const bf = await llamar('/api/cupones/validar', {
   method: 'POST', body: JSON.stringify({ codigo: 'blackfriday', email: `bf${azar}@test.es`, items: itemsCupon })
 });
-comprobar('BLACKFRIDAY: existe y da 10 % solo sobre precio normal (2 € de 20)', bf.cuerpo.valido === true && bf.cuerpo.descuento === 2, JSON.stringify(bf.cuerpo));
+/* La campaña terminó el 1 de diciembre de 2026: el código ya no debe valer. */
+comprobar('BLACKFRIDAY: caducado, se rechaza con un mensaje claro', bf.cuerpo.valido === false && bf.cuerpo.descuento === 0 && /caducado/.test(bf.cuerpo.motivo || ''), JSON.stringify(bf.cuerpo));
 
 /* ---------------- Un pago abandonado devuelve el código ------------------ */
 /* La clienta mete el código, va a pagar con tarjeta y cierra sin pagar: el

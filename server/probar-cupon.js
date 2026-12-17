@@ -6,7 +6,7 @@
  *   npm run probar-cupon                → revisa .env y los códigos (no llama a Stripe)
  *   npm run probar-cupon -- --stripe    → además crea UNA sesión de pago real de
  *                                         prueba con el descuento, para verla en Stripe
- *   npm run probar-cupon -- --stripe --codigo=BLACKFRIDAY
+ *   npm run probar-cupon -- --stripe --codigo=OTRO_CODIGO
  *
  * No crea pedidos, no gasta ningún código, no toca stock y no cobra nada: la
  * sesión de prueba no corresponde a ningún pedido (el webhook la ignora) y

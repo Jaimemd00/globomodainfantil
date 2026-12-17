@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 465" width="740" height="465" role="img" aria-label="Ilustración de Navidad: árbol con bolas y estrella, regalos y copos de nieve en tonos pastel">
+  <defs>
+    <filter id="nav-sombra" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#5a4a63" flood-opacity="0.16"/>
+    </filter>
+    <radialGradient id="nav-brillo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#fcefd6" stop-opacity="1"/>
+      <stop offset="1" stop-color="#fcefd6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nav-copa1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8bdcc6"/>
+      <stop offset="0.5" stop-color="#8bdcc6"/>
+      <stop offset="0.5" stop-color="#9fe2cf"/>
+      <stop offset="1" stop-color="#9fe2cf"/>
+    </linearGradient>
+    <linearGradient id="nav-copa2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#9fe2cf"/>
+      <stop offset="0.5" stop-color="#9fe2cf"/>
+      <stop offset="0.5" stop-color="#b0e7d7"/>
+      <stop offset="1" stop-color="#b0e7d7"/>
+    </linearGradient>
+    <linearGradient id="nav-copa3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b0e7d7"/>
+      <stop offset="0.5" stop-color="#b0e7d7"/>
+      <stop offset="0.5" stop-color="#c2ece0"/>
+      <stop offset="1" stop-color="#c2ece0"/>
+    </linearGradient>
+    <g id="nav-copo">
+      <g stroke-width="3" stroke-linecap="round" fill="none">
+        <path d="M0 -14 V14 M-12 -7 L12 7 M-12 7 L12 -7"/>
+        <path d="M-4 -10 L0 -6 L4 -10 M-4 10 L0 6 L4 10"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- mancha suave de fondo -->
+  <circle cx="350" cy="235" r="215" fill="#ffffff" opacity="0.5"/>
+
+  <!-- copos y destellos -->
+  <g stroke="#c1aad4"><use href="#nav-copo" transform="translate(95 85) scale(1.1)"/></g>
+  <g stroke="#f4a9c5"><use href="#nav-copo" transform="translate(190 40) scale(.7)"/></g>
+  <g stroke="#8bdcc6"><use href="#nav-copo" transform="translate(470 70) scale(.9)"/></g>
+  <g stroke="#c1aad4"><use href="#nav-copo" transform="translate(560 200) scale(.65)"/></g>
+  <g stroke="#f4a9c5"><use href="#nav-copo" transform="translate(60 250) scale(.75)"/></g>
+  <circle cx="140" cy="160" r="5" fill="#d6c5e8"/>
+  <circle cx="420" cy="150" r="4" fill="#f4a9c5"/>
+  <circle cx="525" cy="125" r="5" fill="#f9e5ba"/>
+  <circle cx="40" cy="160" r="4" fill="#8bdcc6"/>
+  <circle cx="700" cy="250" r="5" fill="#d6c5e8"/>
+  <g fill="#f6d48a">
+    <path d="M230 120 l4 10 10 4 -10 4 -4 10 -4-10 -10-4 10-4z"/>
+    <path d="M610 300 l3 8 8 3 -8 3 -3 8 -3-8 -8-3 8-3z"/>
+  </g>
+
+  <!-- globos de la marca, arriba a la derecha (como bolas de árbol) -->
+  <g transform="translate(640 105)">
+    <path d="M-34 44 q7 46 -6 92" fill="none" stroke="#dcb6ca" stroke-width="2.5"/>
+    <path d="M8 30 q8 52 -5 106" fill="none" stroke="#c1aad4" stroke-width="2.5"/>
+    <path d="M48 46 q7 44 -5 90" fill="none" stroke="#8bdcc6" stroke-width="2.5"/>
+    <ellipse cx="-34" cy="0" rx="33" ry="42" fill="#f8c4d8"/>
+    <ellipse cx="-44" cy="-14" rx="9" ry="13" fill="#fff" opacity="0.55"/>
+    <ellipse cx="8" cy="-15" rx="32" ry="40" fill="#d6c5e8"/>
+    <ellipse cx="-2" cy="-28" rx="8" ry="12" fill="#fff" opacity="0.55"/>
+    <ellipse cx="48" cy="4" rx="30" ry="38" fill="#b0e7d7"/>
+    <ellipse cx="39" cy="-9" rx="8" ry="11" fill="#fff" opacity="0.55"/>
+  </g>
+
+  <!-- suelo nevado -->
+  <ellipse cx="370" cy="425" rx="340" ry="32" fill="#ffffff"/>
+  <ellipse cx="370" cy="420" rx="300" ry="20" fill="#fdf4f8"/>
+
+  <!-- árbol -->
+  <g filter="url(#nav-sombra)">
+    <rect x="280" y="372" width="40" height="44" rx="6" fill="#e2c19f"/>
+    <path d="M300 168 L445 368 Q446 384 430 386 Q300 400 170 386 Q154 384 155 368 Z" fill="url(#nav-copa1)"/>
+    <path d="M300 112 L414 276 Q415 291 400 293 Q300 306 200 293 Q185 291 186 276 Z" fill="url(#nav-copa2)"/>
+    <path d="M300 62 L380 184 Q381 197 368 199 Q300 210 232 199 Q219 197 220 184 Z" fill="url(#nav-copa3)"/>
+  </g>
+
+  <!-- guirnaldas de luces -->
+  <g fill="none" stroke="#fcefd6" stroke-width="5" stroke-linecap="round">
+    <path d="M240 168 Q300 196 362 160"/>
+    <path d="M214 258 Q300 292 394 244"/>
+    <path d="M182 350 Q300 388 428 334"/>
+  </g>
+  <g>
+    <circle cx="262" cy="178" r="5" fill="#ef8fb3"/>
+    <circle cx="300" cy="183" r="5" fill="#f6c85f"/>
+    <circle cx="338" cy="174" r="5" fill="#ab8fb6"/>
+    <circle cx="242" cy="268" r="5" fill="#f6c85f"/>
+    <circle cx="284" cy="278" r="5" fill="#ab8fb6"/>
+    <circle cx="328" cy="276" r="5" fill="#ef8fb3"/>
+    <circle cx="370" cy="261" r="5" fill="#f6c85f"/>
+    <circle cx="214" cy="362" r="5" fill="#ab8fb6"/>
+    <circle cx="262" cy="371" r="5" fill="#ef8fb3"/>
+    <circle cx="312" cy="372" r="5" fill="#f6c85f"/>
+    <circle cx="362" cy="364" r="5" fill="#ab8fb6"/>
+    <circle cx="404" cy="348" r="5" fill="#ef8fb3"/>
+  </g>
+
+  <!-- bolas -->
+  <g>
+    <circle cx="272" cy="135" r="11" fill="#f4a9c5"/>
+    <circle cx="268" cy="131" r="3.5" fill="#fff" opacity="0.7"/>
+    <circle cx="330" cy="215" r="12" fill="#c1aad4"/>
+    <circle cx="326" cy="211" r="4" fill="#fff" opacity="0.7"/>
+    <circle cx="245" cy="225" r="11" fill="#f6d48a"/>
+    <circle cx="241" cy="221" r="3.5" fill="#fff" opacity="0.7"/>
+    <circle cx="372" cy="305" r="13" fill="#f4a9c5"/>
+    <circle cx="368" cy="300" r="4" fill="#fff" opacity="0.7"/>
+    <circle cx="232" cy="318" r="13" fill="#c1aad4"/>
+    <circle cx="228" cy="313" r="4" fill="#fff" opacity="0.7"/>
+    <circle cx="300" cy="320" r="12" fill="#f6d48a"/>
+    <circle cx="296" cy="316" r="4" fill="#fff" opacity="0.7"/>
+  </g>
+
+  <!-- estrella -->
+  <circle cx="300" cy="58" r="46" fill="url(#nav-brillo)"/>
+  <path d="M300 22 L310.6 45.4 L336 48.3 L317 65.6 L322.3 90.7 L300 78 L277.7 90.7 L283 65.6 L264 48.3 L289.4 45.4 Z"
+        fill="#f6d48a" stroke="#ebb94f" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- regalos -->
+  <g filter="url(#nav-sombra)">
+    <!-- grande, rosa -->
+    <rect x="458" y="318" width="118" height="96" rx="8" fill="#f8c4d8"/>
+    <rect x="450" y="300" width="134" height="28" rx="7" fill="#f4a9c5"/>
+    <rect x="507" y="300" width="20" height="114" fill="#d6c5e8"/>
+    <path d="M517 300 C496 270 470 282 484 298 C490 304 506 302 517 300 Z" fill="#c1aad4"/>
+    <path d="M517 300 C538 270 564 282 550 298 C544 304 528 302 517 300 Z" fill="#c1aad4"/>
+    <circle cx="517" cy="300" r="8" fill="#ab8fb6"/>
+
+    <!-- mediano, lila -->
+    <rect x="590" y="352" width="86" height="62" rx="7" fill="#d6c5e8"/>
+    <rect x="584" y="340" width="98" height="20" rx="6" fill="#c1aad4"/>
+    <rect x="626" y="340" width="14" height="74" fill="#f9e5ba"/>
+    <path d="M633 340 C618 320 600 328 610 339 C614 343 625 342 633 340 Z" fill="#f6d48a"/>
+    <path d="M633 340 C648 320 666 328 656 339 C652 343 641 342 633 340 Z" fill="#f6d48a"/>
+    <circle cx="633" cy="340" r="6" fill="#ebb94f"/>
+
+    <!-- pequeño, vainilla, a la izquierda del árbol -->
+    <rect x="72" y="360" width="76" height="56" rx="7" fill="#f9e5ba"/>
+    <rect x="66" y="348" width="88" height="19" rx="6" fill="#f6d48a"/>
+    <rect x="103" y="348" width="14" height="68" fill="#f4a9c5"/>
+    <path d="M110 348 C96 328 78 336 88 347 C92 351 102 350 110 348 Z" fill="#ef8fb3"/>
+    <path d="M110 348 C124 328 142 336 132 347 C128 351 118 350 110 348 Z" fill="#ef8fb3"/>
+    <circle cx="110" cy="348" r="6" fill="#e27aa0"/>
+  </g>
+</svg>

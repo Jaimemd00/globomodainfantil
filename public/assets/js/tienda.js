@@ -51,10 +51,12 @@ function pintarEncabezado() {
     desc.textContent = cat.descripcion || '';
     miga.textContent = cat.nombre;
   } else if (estado.rebaja) {
-    cejilla.textContent = 'Precio reducido';
-    titulo.textContent = 'Rebajas';
-    desc.textContent = 'Últimas unidades de temporadas anteriores. No se reponen.';
-    miga.textContent = 'Rebajas';
+    /* Nombre según la campaña (p. ej. "Ofertas de Navidad"); ver comun.js. */
+    const r = rebajasActivas();
+    cejilla.textContent = r.cejilla;
+    titulo.textContent = r.nombre;
+    desc.textContent = r.texto;
+    miga.textContent = r.nombre;
   } else {
     cejilla.textContent = 'Catálogo completo';
     titulo.textContent = 'Todos los artículos';

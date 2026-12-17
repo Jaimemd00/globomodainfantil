@@ -231,7 +231,7 @@ async function cargarCarrusel(hostId, id, pedido, vacio) {
   }
 }
 
-/* Hero de campaña (Halloween / Black Friday / normal). La imagen y los textos
+/* Promo de campaña (Halloween, Navidad…). La imagen y los textos
    vienen de comun.js, así que para cambiar una promo solo se toca aquel sitio. */
 function pintarPromoHero() {
   const host = document.getElementById('promo-hero');
@@ -246,6 +246,13 @@ function pintarPromoHero() {
   host.hidden = false;
   const h = heroActivo();
   host.classList.add(`promo-hero--${h.id}`);
+
+  /* Si la promo ya enseña el código del club, la banda del club sobra. */
+  if (h.codigo === 'BIENVENIDA10') {
+    const club = document.querySelector('.club-banda');
+    if (club) club.hidden = true;
+  }
+  if (campanaActiva()?.adornos) pintarNieve();
 
   if (h.formato === 'cupon') {
     pintarCupon(host, h);
@@ -291,29 +298,30 @@ function pintarPromoHero() {
 function pintarCupon(host, h) {
   host.classList.add('promo-hero--cupon');
   host.innerHTML = `
-    <div class="cupon-bf">
-      ${h.badge ? `<span class="cupon-bf__pegatina">${esc(h.badge)}</span>` : ''}
-      <div class="cupon-bf__ticket">
-        <div class="cupon-bf__cuerpo">
-          ${h.arte ? `<img class="cupon-bf__arte" src="${esc(h.arte)}" alt="" aria-hidden="true" width="740" height="465">` : ''}
-          <div class="cupon-bf__texto">
-            ${h.cejilla ? `<p class="cupon-bf__cejilla">${esc(h.cejilla)}</p>` : ''}
-            <h2 class="cupon-bf__titulo">${esc(h.titulo)}</h2>
-            <p class="cupon-bf__entrada">${esc(h.texto)}</p>
-            <div class="cupon-bf__pie">
+    <div class="cupon-promo">
+      ${h.badge ? `<span class="cupon-promo__pegatina">${esc(h.badge)}</span>` : ''}
+      <div class="cupon-promo__ticket">
+        <div class="cupon-promo__cuerpo">
+          ${h.arte ? `<img class="cupon-promo__arte" src="${esc(h.arte)}" alt="" aria-hidden="true" width="740" height="465">` : ''}
+          <div class="cupon-promo__texto">
+            ${h.cejilla ? `<p class="cupon-promo__cejilla">${esc(h.cejilla)}</p>` : ''}
+            <h2 class="cupon-promo__titulo">${esc(h.titulo)}</h2>
+            <p class="cupon-promo__entrada">${esc(h.texto)}</p>
+            <div class="cupon-promo__pie">
               ${h.cuentaAtras && h.hasta ? '<div class="cuenta-atras" id="cuenta-atras" aria-live="off"></div>' : ''}
-              <a class="cupon-bf__enlace" href="${esc(h.href)}">${esc(h.cta)} <span aria-hidden="true">→</span></a>
+              ${h.fiestas ? pintarFiestas() : ''}
+              <a class="cupon-promo__enlace" href="${esc(h.href)}">${esc(h.cta)} <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>
         ${h.codigo ? `
-        <div class="cupon-bf__matriz">
-          <span class="cupon-bf__tijeras" aria-hidden="true">✂</span>
-          <span class="cupon-bf__etq">Tu código</span>
-          <span class="cupon-bf__codigo">${esc(h.codigo)}</span>
-          ${h.codigoTexto ? `<span class="cupon-bf__nota">${h.codigoTexto.split(' · ').map((t) => `<span>${esc(t)}</span>`).join('')}</span>` : ''}
-          <button type="button" class="ticket__copiar cupon-bf__copiar" data-codigo="${esc(h.codigo)}">Copiar código</button>
-          ${h.cta2 ? `<a class="cupon-bf__usar" href="${esc(h.href2)}">${esc(h.cta2)} en la tienda</a>` : ''}
+        <div class="cupon-promo__matriz">
+          <span class="cupon-promo__tijeras" aria-hidden="true">✂</span>
+          <span class="cupon-promo__etq">Tu código</span>
+          <span class="cupon-promo__codigo">${esc(h.codigo)}</span>
+          ${h.codigoTexto ? `<span class="cupon-promo__nota">${h.codigoTexto.split(' · ').map((t) => `<span>${esc(t)}</span>`).join('')}</span>` : ''}
+          <button type="button" class="ticket__copiar cupon-promo__copiar" data-codigo="${esc(h.codigo)}">Copiar código</button>
+          ${h.cta2 ? `<a class="cupon-promo__usar" href="${esc(h.href2)}">${esc(h.cta2)}</a>` : ''}
         </div>` : ''}
       </div>
     </div>`;
@@ -321,6 +329,51 @@ function pintarCupon(host, h) {
   if (h.cuentaAtras && h.hasta) iniciarCuentaAtras(h.hasta);
   const boton = host.querySelector('.ticket__copiar');
   if (boton) boton.addEventListener('click', () => copiarCodigo(boton));
+}
+
+/* Contador navideño: "Faltan 7 días para Nochebuena", y después de Navidad,
+   para Reyes. Es un adorno: no marca el final de ninguna oferta. */
+function pintarFiestas(hoy = new Date()) {
+  const y = hoy.getFullYear();
+  const dia = new Date(y, hoy.getMonth(), hoy.getDate());
+  const fechas = [
+    [new Date(y, 11, 24), 'Nochebuena', '¡Hoy es Nochebuena!'],
+    [new Date(y, 11, 25), null, '¡Feliz Navidad!'],
+    [new Date(y, 11, 31), null, '¡Feliz Nochevieja!'],
+    [new Date(y + 1, 0, 6), 'Reyes', '¡Felices Reyes!'],
+    [new Date(y, 0, 6), 'Reyes', '¡Felices Reyes!']
+  ];
+  let texto = '';
+  for (const [f, nombre, hoyTexto] of fechas) {
+    const dias = Math.round((f - dia) / 86400000);
+    if (dias === 0) { texto = hoyTexto; break; }
+    if (nombre && dias > 0 && dias < 40) {
+      texto = `Faltan <strong>${dias}</strong> ${dias === 1 ? 'día' : 'días'} para ${nombre}`;
+      break;
+    }
+  }
+  return texto ? `<p class="fiestas"><span aria-hidden="true">🎁</span> ${texto}</p>` : '';
+}
+
+/* Nieve suave sobre el hero de la portada (solo con adornos de campaña).
+   Copos de CSS, sin imágenes; con "reducir movimiento" no se pinta. */
+function pintarNieve() {
+  const hero = document.querySelector('.hero');
+  if (!hero || hero.querySelector('.nieve')) return;
+  if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  const capa = document.createElement('div');
+  capa.className = 'nieve';
+  capa.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 22; i++) {
+    const copo = document.createElement('span');
+    const tam = 4 + Math.random() * 6;
+    copo.style.cssText =
+      `left:${(Math.random() * 100).toFixed(1)}%;width:${tam.toFixed(1)}px;height:${tam.toFixed(1)}px;` +
+      `animation-duration:${(9 + Math.random() * 9).toFixed(1)}s;animation-delay:-${(Math.random() * 18).toFixed(1)}s;` +
+      `--deriva:${(Math.random() * 60 - 30).toFixed(0)}px;opacity:${(0.55 + Math.random() * 0.4).toFixed(2)}`;
+    capa.appendChild(copo);
+  }
+  hero.prepend(capa);
 }
 
 /* Cuenta atrás hasta el final (23:59:59, hora de la tienda) del último día de

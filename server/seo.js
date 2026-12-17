@@ -85,9 +85,11 @@ const esRelleno = (d) => {
   );
 };
 
-function enBlackFriday(hoy = new Date()) {
+/* Las rebajas cambian de nombre en campaña (las mismas fechas que la cinta
+   de public/assets/js/comun.js). Fuera de campaña se llaman "Rebajas". */
+function enNavidad(hoy = new Date()) {
   const mmdd = `${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
-  return mmdd >= '11-07' && mmdd <= '12-01';
+  return mmdd >= '12-02' || mmdd <= '01-06';
 }
 
 /* Plantillas HTML en memoria, recargadas si el fichero cambia en disco
@@ -242,15 +244,15 @@ router.get(['/tienda', '/tienda.html'], (req, res, next) => {
         indexar: false
       };
     } else if (rebaja) {
-      const bf = enBlackFriday();
+      const navidad = enNavidad();
       m = {
-        titulo: bf
-          ? 'Black Friday en moda infantil · Rebajas en Écija (Sevilla) · Globo'
+        titulo: navidad
+          ? 'Ofertas de Navidad en moda infantil · Écija (Sevilla) · Globo'
           : `Rebajas de moda infantil · ${SUFIJO}`,
-        descripcion: `${bf ? 'Black Friday: ' : ''}ropa de bebé, niña, niño y ceremonia rebajada en Globo, tienda de moda infantil de Écija (Sevilla). Envío 24-48 h o recogida gratis.`,
+        descripcion: `${navidad ? 'Ofertas de Navidad: ' : ''}ropa de bebé, niña, niño y ceremonia rebajada en Globo, tienda de moda infantil de Écija (Sevilla). Envío 24-48 h o recogida gratis.`,
         canonica: `${SITIO}/tienda?rebaja=1`
       };
-      pasos.push(['Rebajas', m.canonica]);
+      pasos.push([navidad ? 'Ofertas de Navidad' : 'Rebajas', m.canonica]);
     } else if (slug) {
       const cat = db.prepare('SELECT * FROM categorias WHERE slug = ?').get(slug);
       if (cat) {

@@ -232,33 +232,41 @@ const CAMPANAS = [
     }
   },
   {
-    id: 'black-friday',
-    desde: '11-07', hasta: '12-01',
-    html: `<span class="aviso-superior__emoji" aria-hidden="true">🖤</span>
-           <strong>BLACK FRIDAY</strong> en Globo — rebajas en una selección y un 10 % extra en el resto con el código <strong>BLACKFRIDAY</strong>.
+    id: 'navidad',
+    /* Del 2 de diciembre a Reyes (la ventana cruza fin de año). */
+    desde: '12-02', hasta: '01-06',
+    html: `<span class="aviso-superior__emoji" aria-hidden="true">🎄</span>
+           <strong>Ofertas de Navidad</strong> en Globo — prendas rebajadas para estrenar en las fiestas y un 10 % en tu primera compra con el Club Globo.
            <a class="aviso-superior__enlace" href="/tienda?rebaja=1">Ver las ofertas</a>`,
+    /* Mientras dura la campaña, la sección Rebajas se llama así (menú,
+       título de la página y buscadores). Son las mismas prendas y los
+       mismos precios: solo cambia el nombre. */
+    rebajas: {
+      nombre: 'Ofertas de Navidad',
+      menu: 'Ofertas',            /* corto: en el menú no cabe el nombre largo */
+      cejilla: 'Navidad en Globo',
+      texto: 'Prendas rebajadas para estrenar en las fiestas. Últimas unidades: no se reponen.'
+    },
+    /* Adornos: guirnalda bajo la cabecera, gorrito en el logo y nieve en
+       la portada. Los pinta estilos.css con la clase campana-navidad. */
+    adornos: true,
     hero: {
-      /* formato 'cupon': la promo se pinta como un cupón recortable debajo
-         del hero (ilustración, texto y cuenta atrás en el cuerpo; el código
-         en la matriz). Sin formato, se pinta como tarjeta con ilustración. */
       formato: 'cupon',
-      arte: '/img/promos/hero-black-friday.svg',
-      badge: 'Black Week',
-      cejilla: 'Ofertas Black Friday · hasta el 1 de diciembre',
-      titulo: 'Black Friday en Globo',
-      texto: 'Rebajas en una selección para toda la familia y, en todo lo demás, un 10 % extra con tu código.',
-      cta: 'Ver las rebajas',
+      arte: '/img/promos/hero-navidad.svg',
+      badge: '¡Feliz Navidad!',
+      cejilla: 'Navidad en Globo · hasta Reyes',
+      titulo: 'Ofertas de Navidad',
+      texto: 'Prendas rebajadas para estrenar en Nochebuena y, si te unes al Club Globo, un 10 % en tu primera compra en todo lo que está a precio normal.',
+      cta: 'Ver las ofertas',
       href: '/tienda?rebaja=1',
-      /* Segundo botón: el código vale en las prendas a precio normal, que
-         están en el catálogo general (lo rebajado ya tiene su descuento). */
-      cta2: 'Usar el código',
-      href2: '/tienda',
-      /* Ticket con el código: se copia de un toque y queda guardado para
-         que el checkout lo aplique solo. Debe existir en la tabla cupones. */
-      codigo: 'BLACKFRIDAY',
-      codigoTexto: '10 % extra en precio normal · 1\u00a0uso por cliente',
-      /* Cuenta atrás hasta el final del último día de la campaña. */
-      cuentaAtras: true
+      cta2: 'Únete al club',
+      href2: '/cuenta#registro',
+      /* El código del club (ya existe en la tabla cupones). Con él en el
+         cupón, la banda del club de la portada se esconde para no repetir. */
+      codigo: 'BIENVENIDA10',
+      codigoTexto: '10 % en tu primera compra · En prendas a precio normal',
+      /* "Faltan N días para Nochebuena / Reyes": adorno, no fecha de fin. */
+      fiestas: true
     }
   }
 ];
@@ -284,6 +292,24 @@ function heroActivo() {
   return c && c.hero ? { id: c.id, hasta: c.hasta, ...c.hero } : HERO_DEFECTO;
 }
 
+/* Nombre y textos de la sección Rebajas: los de la campaña, si los trae. */
+function rebajasActivas() {
+  const c = campanaActiva();
+  return {
+    nombre: 'Rebajas',
+    cejilla: 'Precio reducido',
+    texto: 'Últimas unidades de temporadas anteriores. No se reponen.',
+    ...(c && c.rebajas)
+  };
+}
+
+/* Menú con el nombre de Rebajas de la campaña que toque. */
+function enlacesMenu() {
+  const r = rebajasActivas();
+  const nombre = r.menu || r.nombre;
+  return ENLACES.map(([h, t]) => [h, h === '/tienda?rebaja=1' ? nombre : t]);
+}
+
 function campanaActiva(hoy = new Date()) {
   const mmdd = `${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
   for (const c of CAMPANAS) {
@@ -306,6 +332,8 @@ function pintarCabecera() {
   const actual = location.pathname + location.search;
 
   const campana = campanaActiva();
+  /* Clase en <html> para los adornos de temporada (solo CSS). */
+  if (campana && campana.adornos) document.documentElement.classList.add(`campana-${campana.id}`);
   const avisoHtml = campana ? campana.html : AVISO_DEFECTO;
   const avisoClase = campana ? ` aviso-superior--${campana.id}` : '';
 
@@ -318,7 +346,7 @@ function pintarCabecera() {
         <button class="icono-btn hamburguesa" id="btn-menu" aria-label="Abrir el menú" aria-expanded="false">${ICONOS.menu}</button>
         ${MARCA}
         <nav class="nav" id="nav" aria-label="Categorías">
-          ${ENLACES.map(([h, t]) => `<a href="${h}"${actual === h ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
+          ${enlacesMenu().map(([h, t]) => `<a href="${h}"${actual === h ? ' aria-current="page"' : ''}>${t}</a>`).join('')}
         </nav>
         <form class="buscador" role="search" action="/tienda">
           ${ICONOS.buscar}
@@ -367,7 +395,7 @@ function pintarPie() {
         </div>
         <div>
           <h4>Comprar</h4>
-          <ul>${ENLACES.map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul>
+          <ul>${enlacesMenu().map(([h, t]) => `<li><a href="${h}">${t}</a></li>`).join('')}</ul>
         </div>
         <div>
           <h4>Tu pedido</h4>
